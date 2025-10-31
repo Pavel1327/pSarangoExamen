@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="pSarangoExamen.Views.Login"
+             Title="Login"
+             Padding="25">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20">
+
+            <!-- Logo local (descargado, no desde Internet) -->
+            <Image Source="logo.png"
+       HeightRequest="120"
+       Aspect="AspectFit"
+       HorizontalOptions="Center" />
+
+
+
+            <!-- Título: color rojo, tamaño 20, centrado -->
+            <Label Text="INICIO DE SESIÓN"
+             TextColor="Red"
+             FontSize="20"
+             FontAttributes="Bold"
+             HorizontalOptions="Center" />
+
+            <!-- GRID 3 filas x 2 columnas -->
+            <Grid RowDefinitions="Auto,Auto,Auto"
+            ColumnDefinitions="*,*"
+            ColumnSpacing="10"
+            RowSpacing="12">
+
+                <!-- Fila 1: Usuario / Contraseña -->
+                <Entry x:Name="txtUsuario"
+               Grid.Row="0" Grid.Column="0"
+               Placeholder="Usuario" />
+
+                <Entry x:Name="txtPassword"
+               Grid.Row="0" Grid.Column="1"
+               Placeholder="Contraseña"
+               IsPassword="True" />
+
+                <!-- Fila 2: Botón Iniciar (ocupa 2 columnas) -->
+                <Button Grid.Row="1" Grid.ColumnSpan="2"
+                Text="Iniciar sesión"
+                BackgroundColor="#5B4BDB"
+                TextColor="White"
+                CornerRadius="8"
+                HeightRequest="44"
+                Clicked="BtnIniciar_Clicked" />
+
+                <!-- Fila 3: Botón Acerca de (ocupa 2 columnas) -->
+                <Button Grid.Row="2" Grid.ColumnSpan="2"
+                Text="Acerca de"
+                Clicked="BtnAcercaDe_Clicked" />
+            </Grid>
+
+            <!-- Ayuda de credenciales -->
+            <Label Text="Usuarios válidos: estudiante2025/moviles · uisrael/2025 · sistemas/2025_1"
+             FontSize="12"
+             HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
